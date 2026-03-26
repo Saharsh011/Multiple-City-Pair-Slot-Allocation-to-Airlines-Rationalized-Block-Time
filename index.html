@@ -1,0 +1,1346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href='https://fonts.googleapis.com/css?family=Righteous' rel='stylesheet'>
+    <link href='https://fonts.googleapis.com/css?family=Indie Flower' rel='stylesheet'>
+    <link href='https://fonts.googleapis.com/css?family=Oleo Script Swash Caps' rel='stylesheet'>
+    <link href='https://fonts.googleapis.com/css?family=Courgette' rel='stylesheet'>
+    <link href='https://fonts.googleapis.com/css?family=Comic Neue' rel='stylesheet'>   
+    <title>Sky Connect - Airline Booking System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        
+        body {
+            background-color: #b0d3d9;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 90%;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            /* background-color: #003366; */
+            background: #020024;
+            background: linear-gradient(90deg, rgba(2, 0, 36, 1) 0%, rgba(9, 9, 121, 1) 35%, rgba(0, 212, 255, 1) 100%);
+            color: white;
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-radius: 0px 0px 20px 20px;
+        }
+        
+        .logo {
+            font-size: 50px;
+            font-weight: bold;
+            font-family: 'Righteous', sans-serif;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style-type: none;
+        }
+        
+        nav ul li {
+            margin-left: 20px;
+        }
+        
+        nav ul li a {
+            color: rgb(241, 241, 241);
+            font-family: 'Comic Neue', sans-serif;
+            font-weight: bold;
+            font-size: 20px;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        nav ul li a:hover {
+            color: #66ccff;
+        }
+        
+        /* Hero section */
+        .hero {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('Banner-Image.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+            margin-bottom: 50px;
+            border-radius: 20px 20px 0px 0px;
+            position: relative;
+            top: 5px;
+        }
+        
+        .hero h1 {
+            font-size: 70px;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            font-family: 'Oleo Script Swash Caps', cursive;
+        }
+        
+        .hero p {
+            font-size: 25px;
+            margin-bottom: 30px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            font-family: 'Courgette', cursive;
+        }
+        
+        .cta-button {
+            background-color: #3A59D1;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 4px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            border-radius: 10px;
+            font-family: 'Righteous', sans-serif;
+        }
+        
+        .cta-button:hover {
+            background-color: #e55c00;
+        }
+        
+        /* Feature cards */
+        .features {
+            padding: 50px 0;
+        }
+        
+        .features h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 32px;
+            color: #003366;
+        }
+        
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+        
+        .card {
+            background-color: #f0f8ff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .card-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .card-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .card:hover .card-img img {
+            transform: scale(1.1);
+        }
+        
+        .card-content {
+            padding: 20px;
+        }
+        
+        .card h3 {
+            margin-bottom: 15px;
+            color: #003366;
+        }
+        
+        .card p {
+            color: #666;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .card-button {
+            display: inline-block;
+            background-color: #003366;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .card-button:hover {
+            background-color: #00478f;
+        }
+        
+        /* Destinations section */
+        .destinations {
+            padding: 50px 0;
+            background-color: #f0f8ff;
+        }
+        h2{
+            font-family: 'Righteous', sans-serif;
+            
+        }
+        
+        .destinations h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 32px;
+            color: #003366;
+            font-family: 'Righteous', sans-serif;
+        }
+        
+        .destination-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .destination-item {
+            position: relative;
+            height: 100%;
+            border-radius: 8px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+        
+        .destination-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s;
+        }
+        
+        .destination-item:hover img {
+            transform: scale(1.1);
+        }
+        
+        .destination-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background-image:url("Newyork.jpg");
+            padding: 20px;
+            color: white;
+        }
+        
+        .destination-overlay h3 {
+            margin-bottom: 5px;
+        }
+        
+        .destination-price {
+            font-weight: bold;
+        }
+        
+        /* Search section */
+        .search-section {
+            background-color: white;
+            padding: 30px;
+            margin: 30px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .search-section h2 {
+            margin-bottom: 20px;
+            color: #003366;
+        }
+        
+        .search-form {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+        
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .search-btn {
+            background-color: #ff6600;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .search-btn:hover {
+            background-color: #e55c00;
+        }
+        
+        /* Flights section */
+        .flights-section {
+            margin-top: 30px;
+        }
+        
+        .flights-section h2 {
+            margin-bottom: 20px;
+            color: #003366;
+        }
+        
+        .flight-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+        
+        .flight-card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 2fr 1fr;
+            align-items: center;
+            transition: transform 0.2s;
+        }
+        
+        .flight-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .airline-logo {
+            text-align: center;
+            font-size: 32px;
+            color: #003366;
+        }
+        
+        .flight-details {
+            padding: 0 20px;
+        }
+        
+        .flight-route {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .flight-time {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        
+        .flight-cities {
+            font-size: 14px;
+            color: #777;
+        }
+        
+        .flight-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .flight-price {
+            text-align: right;
+        }
+        
+        .price-amount {
+            font-size: 24px;
+            font-weight: bold;
+            color: #ff6600;
+            margin-bottom: 10px;
+        }
+        
+        .book-btn {
+            background-color: #003366;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+        
+        .book-btn:hover {
+            background-color: #00478f;
+        }
+        
+        /* Booking modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background-color: white;
+            border-radius: 8px;
+            width: 80%;
+            max-width: 600px;
+            padding: 30px;
+            position: relative;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 24px;
+            cursor: pointer;
+            color: #777;
+        }
+        
+        .booking-form {
+            margin-top: 20px;
+        }
+        
+        .passenger-info {
+            margin-bottom: 20px;
+        }
+        
+        .passenger-info h3 {
+            margin-bottom: 15px;
+            color: #003366;
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .payment-info h3 {
+            margin-bottom: 15px;
+            color: #003366;
+        }
+        
+        .confirm-btn {
+            background-color: #ff6600;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            width: 100%;
+            margin-top: 20px;
+        }
+        
+        .confirm-btn:hover {
+            background-color: #e55c00;
+        }
+        
+        /* My bookings section */
+        .bookings-section {
+            padding: 30px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 50px;
+            display: none;
+        }
+        
+        .bookings-section h2 {
+            margin-bottom: 20px;
+            color: #003366;
+        }
+        
+        .booking-list {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+        
+        .booking-card {
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 3fr 1fr;
+            background-color: #f9f9f9;
+        }
+        
+        .booking-details h3 {
+            color: #003366;
+            margin-bottom: 10px;
+        }
+        
+        .booking-details p {
+            margin-bottom: 5px;
+            color: #666;
+        }
+        
+        .booking-actions {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-end;
+        }
+        
+        .cancel-btn {
+            background-color: #ff3333;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 10px;
+            transition: background-color 0.3s;
+        }
+        
+        .cancel-btn:hover {
+            background-color: #e60000;
+        }
+        
+        .booking-status {
+            font-weight: bold;
+            color: #008000;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #003366;
+            color: white;
+            padding: 50px 0 20px;
+            margin-top: 50px;
+        }
+        
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-column h3 {
+            font-size: 18px;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background-color: #ff6600;
+        }
+        
+        .footer-column ul {
+            list-style-type: none;
+            font-weight: bold;
+        }
+        
+        .footer-column ul li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-column ul li a {
+            font-weight: bold;
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-column ul li a:hover {
+            color: #fff;
+            font-weight: bold;
+        }
+        
+        .footer-column p {
+            color: #ccc;
+            line-height: 1.6;
+            font-weight: bold;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .social-links a {
+            color: white;
+            background-color: rgba(255,255,255,0.1);
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: background-color 0.3s;
+        }
+        
+        .social-links a:hover {
+            background-color: #ff6600;
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            color: #ccc;
+            font-size: 14px;
+        }
+        
+        /* Newsletter form */
+        .newsletter-form {
+            display: flex;
+            margin-top: 15px;
+        }
+        
+        .newsletter-form input {
+            flex-grow: 1;
+            padding: 10px;
+            border: none;
+            border-radius: 4px 0 0 4px;
+            font-size: 14px;
+        }
+        
+        .newsletter-form button {
+            background-color: #ff6600;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 0 4px 4px 0;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        
+        .newsletter-form button:hover {
+            background-color: #e55c00;
+        }
+        
+        /* Loading indicator */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 30px;
+        }
+        
+        .spinner {
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid #003366;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        /* Responsive styles */
+        @media (max-width: 768px) {
+            .flight-card {
+                grid-template-columns: 1fr;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            .flight-route {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .flight-price {
+                text-align: center;
+            }
+            
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .hero p {
+                font-size: 16px;
+            }
+            
+            .booking-card {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .booking-actions {
+                align-items: center;
+            }
+        }
+        
+        /* Page sections */
+        #home-page {
+            display: block;
+        }
+        
+        #booking-page {
+            display: none;
+        }
+        
+        /* Success message */
+        .success-message {
+            background-color: #dff0d8;
+            color: #3c763d;
+            padding: 15px;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">Sky Connect</div>
+                <nav>
+                    <ul>
+                        <li><a href="#" id="home-link">Home</a></li>
+                        <li><a href="#" id="my-bookings-link">My Bookings</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li ><a href="login.html" style="font-weight: bold; font-family:'Righteous'; font-size: 25px;">LOGIN</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+    
+    <main>
+        <div id="home-page">
+            <section class="hero">
+                <div class="container">
+                    <h1>Your Journey Begins with Sky Connect</h1>
+                    <p>Experience seamless travel with the best prices, flexible booking options, and world-class customer service.</p>
+                    
+                    <button class="cta-button" id="get-started-btn">GET STARTED</button>
+                </div>
+            </section>
+            
+            <section class="features container">
+                <h2>Why Choose Sky Connect?</h2>
+                <div class="card-container">
+                    <div class="card">
+                        <div class="card-img">
+                            <img src="flight2.jpeg" alt="Best Price Guarantee">
+                        </div>
+                        <div class="card-content">
+                            <h3>Best Price Guarantee</h3>
+                            <p>We ensure you get the most competitive prices across all major airlines. If you find a lower price elsewhere, we'll match it.</p>
+                            <a href="#" class="card-button">Learn More</a>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-img">
+                            <img src="Blue Sky Mongolia.jpeg" alt="Flexible Bookings">
+                        </div>
+                        <div class="card-content">
+                            <h3>Flexible Bookings</h3>
+                            <p>Change your travel plans with minimal fees. Our flexible booking options allow you to modify dates or destinations when needed.</p>
+                            <a href="#" class="card-button">Learn More</a>
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-img">
+                            <img src="Business Class Tickets Discount.jpeg" alt="24/7 Support">
+                        </div>
+                        <div class="card-content">
+                            <h3>24/7 Support</h3>
+                            <p>Our customer service team is available around the clock to assist you with any questions or issues during your journey.</p>
+                            <a href="#" class="card-button">Learn More</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <section class="destinations">
+                <div class="container">
+                    <h2>Popular Destinations</h2>
+                    <div class="destination-grid">
+                        <div class="destination-item">
+                            <img src="Newyork.jpg" alt="New York">
+                            <div class="destination-overlay">
+                                <h3>New York</h3>
+                                <p class="destination-price">From $299</p>
+                            </div>
+                        </div>
+                        
+                        <div class="destination-item">
+                            <img src="Paris.jpg" alt="Paris">
+                            <div class="destination-overlay">
+                                <h3>Paris</h3>
+                                <p class="destination-price">From $449</p>
+                            </div>
+                        </div>
+                        
+                        <div class="destination-item">
+                            <img src="Tokyo.jpg" alt="Tokyo">
+                            <div class="destination-overlay">
+                                <h3>Tokyo</h3>
+                                <p class="destination-price">From $699</p>
+                            </div>
+                        </div>
+                        
+                        <div class="destination-item">
+                            <img src="Sydeny.jpg" alt="Sydney">
+                            <div class="destination-overlay">
+                                <h3>Sydney</h3>
+                                <p class="destination-price">From $899</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <div id="booking-page" class="container">
+            <div class="success-message" id="success-message">
+                Your booking has been successfully confirmed! You can view all your bookings in the "My Bookings" section.
+            </div>
+            
+            <section class="search-section">
+                <h2>Search Flights</h2>
+                <form class="search-form" id="search-form">
+                    <div class="form-group">
+                        <label for="origin">From</label>
+                        <input type="text" id="origin" name="origin" placeholder="City or Airport" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="destination">To</label>
+                        <input type="text" id="destination" name="destination" placeholder="City or Airport" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="departure-date">Departure Date</label>
+                        <input type="date" id="departure-date" name="departure-date" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="return-date">Return Date (Optional)</label>
+                        <input type="date" id="return-date" name="return-date">
+                    </div>
+                    <div class="form-group">
+                        <label for="passengers">Passengers</label>
+                        <select id="passengers" name="passengers">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="class">Class</label>
+                        <select id="class" name="class">
+                            <option value="economy">Economy</option>
+                            <option value="business">Business</option>
+                            <option value="first">First Class</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <button type="submit" class="search-btn">Search Flights</button>
+                    </div>
+                </form>
+            </section>
+            
+            <div class="loading" id="loading">
+                <div class="spinner"></div>
+                <p>Searching for the best available flights...</p>
+            </div>
+            
+            <section class="flights-section" id="flights-section">
+                <h2>Available Flights</h2>
+                <div class="flight-list" id="flight-list">
+                    <!-- Flight cards will be inserted here by JavaScript -->
+                </div>
+            </section>
+            
+            <section class="bookings-section" id="bookings-section">
+                <h2>My Bookings</h2>
+                <div class="booking-list" id="booking-list">
+                    <!-- Booking cards will be inserted here by JavaScript -->
+                </div>
+            </section>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>About Sky Connect</h3>
+                    <p>Sky Connect is a leading online airline booking platform offering the best deals on flights worldwide with exceptional customer service.</p>
+                    <div class="social-links">
+                        <a href="#">F</a>
+                        <a href="#">T</a>
+                        <a href="#">I</a>
+                        <a href="#">L</a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Useful Links</h3>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Services</a></li>
+                        <li><a href="#">Terms & Conditions</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">FAQs</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <ul>
+                        <li>Address: 123 Aviation Way, Flight City</li>
+                        <li>Phone: +1 (555) 123-4567</li>
+                        <li>Email: support@skyconnect.com</li>
+                        <li>Hours: Mon-Fri 9am-6pm</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Newsletter</h3>
+                    <p>Subscribe to our newsletter for the latest deals and updates.</p>
+                    <form class="newsletter-form">
+                        <input type="email" placeholder="Your Email Address" required>
+                        <button type="submit">Go</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                &copy; 2025 Sky Connect. All Rights Reserved.
+            </div>
+        </div>
+    </footer>
+    
+    <div class="modal" id="booking-modal">
+        <div class="modal-content">
+            <span class="close-modal" id="close-modal">&times;</span>
+            <h2>Book Your Flight</h2>
+            <div id="selected-flight-details">
+                <!-- Selected flight details will be inserted here -->
+            </div>
+            <form class="booking-form" id="booking-form">
+                <div class="passenger-info">
+                    <h3>Passenger Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="first-name">First Name</label>
+                            <input type="text" id="first-name" name="first-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="last-name">Last Name</label>
+                            <input type="text" id="last-name" name="last-name" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="payment-info">
+                    <h3>Payment Information</h3>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="card-number">Card Number</label>
+                            <input type="text" id="card-number" name="card-number" placeholder="XXXX XXXX XXXX XXXX" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="card-name">Name on Card</label>
+                            <input type="text" id="card-name" name="card-name" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="expiry-date">Expiry Date</label>
+                            <input type="text" id="expiry-date" name="expiry-date" placeholder="MM/YY" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="cvv">CVV</label>
+                            <input type="text" id="cvv" name="cvv" placeholder="XXX" required>
+                        </div>
+                    </div>
+                </div>
+                
+                <button type="submit" class="confirm-btn">Confirm Booking</button>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        // DOM Elements
+        const homeLink = document.getElementById('home-link');
+        const myBookingsLink = document.getElementById('my-bookings-link');
+        const getStartedBtn = document.getElementById('get-started-btn');
+        const homePage = document.getElementById('home-page');
+        const bookingPage = document.getElementById('booking-page');
+        const searchForm = document.getElementById('search-form');
+        const loadingIndicator = document.getElementById('loading');
+        const flightsSection = document.getElementById('flights-section');
+        const flightList = document.getElementById('flight-list');
+        const bookingsSection = document.getElementById('bookings-section');
+        const bookingList = document.getElementById('booking-list');
+        const bookingModal = document.getElementById('booking-modal');
+        const closeModal = document.getElementById('close-modal');
+        const selectedFlightDetails = document.getElementById('selected-flight-details');
+        const bookingForm = document.getElementById('booking-form');
+        const successMessage = document.getElementById('success-message');
+        
+        // Sample Flight Data for demonstration
+        const sampleFlights = [
+            {
+                id: 'FL001',
+                airline: 'SkyWays',
+                departureTime: '08:00',
+                arrivalTime: '10:30',
+                departureCity: 'New York',
+                arrivalCity: 'Chicago',
+                duration: '2h 30m',
+                stops: 'Non-stop',
+                price: 249
+            },
+            {
+                id: 'FL002',
+                airline: 'Global Air',
+                departureTime: '10:15',
+                arrivalTime: '13:25',
+                departureCity: 'New York',
+                arrivalCity: 'Chicago',
+                duration: '3h 10m',
+                stops: '1 stop (Detroit)',
+                price: 199
+            },
+            {
+                id: 'FL003',
+                airline: 'Air Express',
+                departureTime: '14:30',
+                arrivalTime: '16:45',
+                departureCity: 'New York',
+                arrivalCity: 'Chicago',
+                duration: '2h 15m',
+                stops: 'Non-stop',
+                price: 279
+            }
+        ];
+        
+        // Sample Bookings Array
+        let myBookings = [];
+        
+        // Navigation Functions
+        homeLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            homePage.style.display = 'block';
+            bookingPage.style.display = 'none';
+            bookingsSection.style.display = 'none';
+        });
+        
+        myBookingsLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            homePage.style.display = 'none';
+            bookingPage.style.display = 'block';
+            flightsSection.style.display = 'none';
+            bookingsSection.style.display = 'block';
+            successMessage.style.display = 'none';
+            
+            // Display bookings
+            displayBookings();
+        });
+        
+        getStartedBtn.addEventListener('click', function() {
+            homePage.style.display = 'none';
+            bookingPage.style.display = 'block';
+            flightsSection.style.display = 'none';
+            bookingsSection.style.display = 'none';
+            
+            // Set default date values
+            const today = new Date();
+            const tomorrow = new Date(today);
+            tomorrow.setDate(tomorrow.getDate() + 1);
+            
+            document.getElementById('departure-date').valueAsDate = tomorrow;
+            
+            const returnDate = new Date(today);
+            returnDate.setDate(returnDate.getDate() + 8);
+            document.getElementById('return-date').valueAsDate = returnDate;
+        });
+        
+        // Search Flights Function
+        searchForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Show loading indicator
+            loadingIndicator.style.display = 'block';
+            flightsSection.style.display = 'none';
+            bookingsSection.style.display = 'none';
+            successMessage.style.display = 'none';
+            
+            // Simulate API call delay
+            setTimeout(function() {
+                loadingIndicator.style.display = 'none';
+                flightsSection.style.display = 'block';
+                
+                // Display flights
+                displayFlights();
+            }, 1500);
+        });
+        
+        // Display Flights Function
+        function displayFlights() {
+            // Clear previous flights
+            flightList.innerHTML = '';
+            
+            // Get input values
+            const origin = document.getElementById('origin').value;
+            const destination = document.getElementById('destination').value;
+            
+            // Display sample flights
+            sampleFlights.forEach(flight => {
+                // Modify flight data to use form inputs
+                flight.departureCity = origin;
+                flight.arrivalCity = destination;
+                
+                const flightCard = document.createElement('div');
+                flightCard.className = 'flight-card';
+                flightCard.innerHTML = `
+                    <div class="airline-logo">
+                        ✈
+                    </div>
+                    <div class="flight-details">
+                        <div class="flight-route">
+                            <div>
+                                <div class="flight-time">${flight.departureTime}</div>
+                                <div class="flight-cities">${flight.departureCity}</div>
+                            </div>
+                            <div>→</div>
+                            <div>
+                                <div class="flight-time">${flight.arrivalTime}</div>
+                                <div class="flight-cities">${flight.arrivalCity}</div>
+                            </div>
+                        </div>
+                        <div class="flight-info">
+                            <span>${flight.airline}</span>
+                            <span>${flight.duration}</span>
+                            <span>${flight.stops}</span>
+                        </div>
+                    </div>
+                    <div class="flight-price">
+                        <div class="price-amount">$${flight.price}</div>
+                        <button class="book-btn" data-flight-id="${flight.id}">Book Now</button>
+                    </div>
+                `;
+                
+                flightList.appendChild(flightCard);
+            });
+            
+            // Add event listeners to book buttons
+            const bookButtons = document.querySelectorAll('.book-btn');
+            bookButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const flightId = this.getAttribute('data-flight-id');
+                    const selectedFlight = sampleFlights.find(flight => flight.id === flightId);
+                    openBookingModal(selectedFlight);
+                });
+            });
+        }
+        
+        // Open Booking Modal Function
+        function openBookingModal(flight) {
+            // Display selected flight details
+            selectedFlightDetails.innerHTML = `
+                <div class="selected-flight">
+                    <h3>${flight.departureCity} to ${flight.arrivalCity}</h3>
+                    <p><strong>Airline:</strong> ${flight.airline}</p>
+                    <p><strong>Flight:</strong> ${flight.id}</p>
+                    <p><strong>Departure:</strong> ${flight.departureTime}</p>
+                    <p><strong>Arrival:</strong> ${flight.arrivalTime}</p>
+                    <p><strong>Duration:</strong> ${flight.duration}</p>
+                    <p><strong>Price:</strong> $${flight.price}</p>
+                </div>
+            `;
+            
+            // Store flight ID in form
+            bookingForm.setAttribute('data-flight-id', flight.id);
+            
+            // Show modal
+            bookingModal.style.display = 'flex';
+        }
+        
+        // Close Modal Function
+        closeModal.addEventListener('click', function() {
+            bookingModal.style.display = 'none';
+        });
+        
+        // Close modal if clicked outside
+        window.addEventListener('click', function(e) {
+            if (e.target === bookingModal) {
+                bookingModal.style.display = 'none';
+            }
+        });
+        
+        // Submit Booking Form Function
+        bookingForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Get selected flight
+            const flightId = this.getAttribute('data-flight-id');
+            const selectedFlight = sampleFlights.find(flight => flight.id === flightId);
+            
+            // Get passenger information
+            const firstName = document.getElementById('first-name').value;
+            const lastName = document.getElementById('last-name').value;
+            
+            // Create booking object
+            const newBooking = {
+                id: 'BK' + Date.now().toString().slice(-6),
+                flight: selectedFlight,
+                passenger: {
+                    firstName: firstName,
+                    lastName: lastName
+                },
+                status: 'Confirmed',
+                date: new Date().toLocaleDateString()
+            };
+            
+            // Add to bookings array
+            myBookings.push(newBooking);
+            
+            // Clear form
+            bookingForm.reset();
+            
+            // Close modal
+            bookingModal.style.display = 'none';
+            
+            // Show success message
+            successMessage.style.display = 'block';
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        });
+        
+        // Display Bookings Function
+        function displayBookings() {
+            // Clear previous bookings
+            bookingList.innerHTML = '';
+            
+            if (myBookings.length === 0) {
+                bookingList.innerHTML = '<p>You have no bookings yet.</p>';
+                return;
+            }
+            
+            // Display bookings
+            myBookings.forEach(booking => {
+                const bookingCard = document.createElement('div');
+                bookingCard.className = 'booking-card';
+                bookingCard.innerHTML = `
+                    <div class="booking-details">
+                        <h3>${booking.flight.departureCity} to ${booking.flight.arrivalCity}</h3>
+                        <p><strong>Booking ID:</strong> ${booking.id}</p>
+                        <p><strong>Flight:</strong> ${booking.flight.airline} ${booking.flight.id}</p>
+                        <p><strong>Passenger:</strong> ${booking.passenger.firstName} ${booking.passenger.lastName}</p>
+                        <p><strong>Date:</strong> ${booking.date}</p>
+                        <p><strong>Status:</strong> <span class="booking-status">${booking.status}</span></p>
+                    </div>
+                    <div class="booking-actions">
+                        <div class="price-amount">$${booking.flight.price}</div>
+                        <button class="cancel-btn" data-booking-id="${booking.id}">Cancel Booking</button>
+                    </div>
+                `;
+                
+                bookingList.appendChild(bookingCard);
+            });
+            
+            // Add event listeners to cancel buttons
+            const cancelButtons = document.querySelectorAll('.cancel-btn');
+            cancelButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const bookingId = this.getAttribute('data-booking-id');
+                    cancelBooking(bookingId);
+                });
+            });
+        }
+        
+        // Cancel Booking Function
+        function cancelBooking(bookingId) {
+            // Find booking index
+            const bookingIndex = myBookings.findIndex(booking => booking.id === bookingId);
+            
+            if (bookingIndex !== -1) {
+                // Remove booking from array
+                myBookings.splice(bookingIndex, 1);
+                
+                // Refresh bookings display
+                displayBookings();
+            }
+        }
+    </script>
+</body>
+</html>
